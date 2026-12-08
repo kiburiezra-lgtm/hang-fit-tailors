@@ -67,6 +67,14 @@ Invoke-UiTest 'Required page parts are present and ordered' {
   }
 }
 
+Invoke-UiTest 'Footer displays the copyright symbol and year' {
+  $footer = [regex]::Match($html, '(?is)<footer\b[^>]*>(.*?)</footer>')
+  Assert-Condition $footer.Success 'Footer is missing.'
+  Assert-Condition ($footer.Groups[1].Value -match '&copy;|©') 'Copyright symbol is missing from the footer.'
+  Assert-Condition ($footer.Groups[1].Value -match '2026') 'Footer year is missing.'
+  Assert-Condition ($footer.Groups[1].Value -notmatch '&middot;|·') 'Dot separator remains in the footer.'
+}
+
 Invoke-UiTest 'Navigation anchors resolve to unique page IDs' {
   $ids = @([regex]::Matches($html, '\bid="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
   $uniqueIds = @($ids | Select-Object -Unique)
@@ -85,9 +93,41 @@ Invoke-UiTest 'Navigation anchors resolve to unique page IDs' {
 
 Invoke-UiTest 'Required service offerings are listed' {
   foreach ($service in @(
-    'Custom Outfits',
-    'Alterations',
-    'Repairs',
+    'Everyday Alterations',
+    'Clothing Repairs',
+    'Official &amp; Custom Wear',
+    '48-hour standard turnaround',
+    'Same-day express available on request',
+    'Hemming &amp; Length',
+    'From KES 300',
+    'Waist &amp; Seat Resizing',
+    'From KES 500',
+    'Tapering &amp; Slimming',
+    'From KES 600',
+    'Sleeve &amp; Strap Adjustments',
+    'From KES 400',
+    'Zipper &amp; Fasteners',
+    'From KES 350',
+    'Seam &amp; Tear Mending',
+    'From KES 250',
+    'Darning &amp; Invisible Mending',
+    'From KES 700',
+    'Suit &amp; Blazer Tailoring',
+    'From KES 1,200',
+    'Bridal &amp; Evening Gowns',
+    'From KES 1,500',
+    'Uniforms &amp; Corporate Wear',
+    'Bulk Rates',
+    'Custom Fit &amp; Upcycling',
+    'Quote',
+    'Custom Outfit Styles',
+    'Premium Services',
+    'Express Orders',
+    '20% extra fee',
+    'A 20% fee is added to the standard service price',
+    'Door-to-Door Service',
+    'Location-based logistics fee',
+    'logistics fee applies and depends on your location',
     'Palazzo 2-pieces',
     'Ankara dresses',
     'Senator shirts and trousers',
@@ -96,17 +136,38 @@ Invoke-UiTest 'Required service offerings are listed' {
   )) {
     Assert-Condition ($html.Contains($service)) "Required service content is missing: $service"
   }
+  Assert-Condition ([regex]::Matches($html, '(?i)<details\b').Count -eq 13) 'Expected 13 expandable service details.'
+  Assert-Condition ($html -match 'href="https://wa\.me/254114135494"[^>]*>\s*Ask about services on WhatsApp') 'Services WhatsApp CTA is missing or misdirected.'
+  Assert-Condition ($css -match '\.service-card summary::after') 'Expandable service rows need a visible indicator.'
+
+  $premiumIndex = $html.IndexOf('class="premium-services"', [StringComparison]::Ordinal)
+  $lastServiceCardIndex = $html.LastIndexOf('</article>', $premiumIndex, [StringComparison]::Ordinal)
+  $servicesCtaIndex = $html.IndexOf('class="services-cta"', $premiumIndex, [StringComparison]::Ordinal)
+  Assert-Condition ($premiumIndex -gt $lastServiceCardIndex -and $servicesCtaIndex -gt $premiumIndex) 'Premium Services should stand below the three main service cards.'
+  Assert-Condition ([regex]::Matches($html, '(?i)class="premium-card"').Count -eq 2) 'Premium Services should display two standalone options.'
 }
 
-Invoke-UiTest 'Gallery has six valid image slots' {
+Invoke-UiTest 'WhatsApp icon links to the number without displaying it in that row' {
+  $whatsAppRow = [regex]::Match($html, '(?is)<p><strong>WhatsApp</strong>(.*?)</p>')
+  Assert-Condition $whatsAppRow.Success 'WhatsApp contact row is missing.'
+  $rowHtml = $whatsAppRow.Groups[1].Value
+  Assert-Condition ($rowHtml -match 'href="https://wa\.me/254114135494"') 'WhatsApp icon does not link to the business number.'
+  Assert-Condition ($rowHtml -match 'aria-label="Message Hang Fit Tailors on WhatsApp"') 'WhatsApp icon is missing an accessible name.'
+  Assert-Condition ($rowHtml -match '<svg\b[^>]*aria-hidden="true"') 'WhatsApp SVG should be hidden from assistive technology.'
+  $visibleRowText = [regex]::Replace($rowHtml, '(?is)<[^>]+>', ' ')
+  Assert-Condition ($visibleRowText -notmatch '\+?254114135494') 'WhatsApp number should not be printed in the WhatsApp row.'
+  Assert-Condition ($html -match '(?is)<p><strong>Phone</strong>.*?\+254114135494') 'Phone number should remain in the Phone row.'
+}
+
+Invoke-UiTest 'Gallery has four valid image slots' {
   $galleryMatch = [regex]::Match($html, '(?is)<section\b[^>]*id="gallery"[^>]*>(.*?)</section>')
   Assert-Condition $galleryMatch.Success 'Gallery section is missing.'
   $gallery = $galleryMatch.Groups[1].Value
   $images = @([regex]::Matches($gallery, '(?is)<img\b[^>]*>'))
   $placeholders = @([regex]::Matches($gallery, '(?is)<div\b[^>]*class="[^"]*\bgallery-placeholder\b[^"]*"[^>]*>'))
 
-  if ($images.Count -eq 6) {
-    $expectedSources = 1..6 | ForEach-Object { "images/outfit-$_.jpg" }
+  if ($images.Count -eq 4) {
+    $expectedSources = 1..4 | ForEach-Object { "images/outfit-$_.jpg" }
     for ($index = 0; $index -lt $images.Count; $index++) {
       $image = $images[$index].Value
       $sourceMatch = [regex]::Match($image, '\bsrc="([^"]+)"')
@@ -118,7 +179,7 @@ Invoke-UiTest 'Gallery has six valid image slots' {
     }
   }
   else {
-    Assert-Condition ($images.Count -eq 0 -and $placeholders.Count -eq 6) 'Expected six approved images or six pending gallery placeholders.'
+    Assert-Condition ($images.Count -eq 0 -and $placeholders.Count -eq 4) 'Expected four approved images or four pending gallery placeholders.'
   }
 }
 
@@ -127,7 +188,7 @@ Invoke-UiTest 'Page contains no JavaScript' {
   Assert-Condition ($html -notmatch '(?i)\bon[a-z]+\s*=') 'Inline JavaScript event handler found in the HTML.'
 }
 
-Invoke-UiTest 'CSS provides mobile-first responsive grids' {
+Invoke-UiTest 'CSS provides responsive service grid and fixed two-column gallery' {
   $firstMediaQuery = $css.IndexOf('@media', [StringComparison]::Ordinal)
   Assert-Condition ($firstMediaQuery -ge 0) 'Responsive media queries are missing.'
   $baseStyles = $css.Substring(0, $firstMediaQuery)
@@ -139,9 +200,11 @@ Invoke-UiTest 'CSS provides mobile-first responsive grids' {
     $css,
     '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)'
   ).Groups[1].Value
-  Assert-Condition ($baseStyles -match '(?s)\.card-grid,\s*\.gallery-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)') 'Single-column mobile grid is missing.'
+  Assert-Condition ($baseStyles -match '(?s)\.card-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)') 'Single-column mobile service grid is missing.'
+  Assert-Condition ($baseStyles -match '(?s)\.gallery-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)') 'Two-column gallery grid is missing.'
   Assert-Condition ($tabletStyles -match 'grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)') 'Two-column 600px layout is missing.'
-  Assert-Condition ($desktopStyles -match 'grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)') 'Three-column 900px layout is missing.'
+  Assert-Condition ($desktopStyles -match '\.card-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)') 'Three-column 900px service layout is missing.'
+  Assert-Condition ($tabletStyles -notmatch '\.gallery-grid\s*\{[^}]*grid-template-columns' -and $desktopStyles -notmatch '\.gallery-grid\s*\{[^}]*grid-template-columns') 'Gallery columns should remain fixed at two across breakpoints.'
   Assert-Condition ($css -match '@media\s*\(min-width:\s*1200px\)') '1200px layout breakpoint is missing.'
   Assert-Condition ($css -match '--content-width:\s*71\.25rem') '1140px content maximum is missing.'
 }

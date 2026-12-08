@@ -25,8 +25,8 @@ The page has seven parts, in this order.
 | --- | --- |
 | Header | Business name; links to Services, Gallery, About and Contact |
 | Hero | Headline, one short sentence, "Chat on WhatsApp" button |
-| Services | Cards for Custom Outfits, Alterations and Repairs. Custom Outfits lists palazzo 2-pieces, Ankara dresses, senator shirts and trousers, kimonos and bomber jackets |
-| Gallery | Six photos, `images/outfit-1.jpg` to `images/outfit-6.jpg` |
+| Services | Three detailed cards: Everyday Alterations, Clothing Repairs, and Official & Custom Wear; include the supplied 48-hour/same-day turnaround note, item descriptions and prices, plus the custom outfit list (palazzo 2-pieces, Ankara dresses, senator shirts and trousers, kimonos, and bomber jackets). A separate Premium Services panel below the cards lists express orders with a 20% extra fee and door-to-door service with location-based logistics fees. |
+| Gallery | Four photos, `images/outfit-1.jpg` to `images/outfit-4.jpg` |
 | About | Short paragraph about custom tailoring at the Karen shop |
 | Contact | Location, WhatsApp link, phone link |
 | Footer | Business name and the year 2026 |
@@ -67,12 +67,12 @@ Every constraint below is mandatory.
 
 The design is mobile-first: phone styles are the default and media queries add to them.
 
-| Screen width | Services and gallery | Other layout |
-| --- | --- | --- |
-| Below 600px | 1 column | Navigation links wrap |
-| From 600px | 2 columns | No other change |
-| From 900px | 3 columns | Name and navigation on one row; larger hero |
-| From 1200px | 3 columns | Content centred, maximum width 1140px |
+| Screen width | Services | Gallery | Other layout |
+| --- | --- | --- | --- |
+| Below 600px | 1 column | 2 columns | Navigation links wrap |
+| From 600px | 2 columns | 2 columns | No other change |
+| From 900px | 3 columns | 2 columns | Name and navigation on one row; larger hero |
+| From 1200px | 3 columns | 2 columns | Content centred, maximum width 1140px |
 
 - Colours are CSS variables: deep green, warm gold, cream and dark grey
 - Flexbox for header and navigation; CSS Grid for services and gallery
@@ -110,12 +110,12 @@ The website is complete when every item is ticked.
 - [ ] All seven page parts are present and in order
 - [ ] All navigation, WhatsApp and phone links work
 - [ ] Layout is correct at 360px, 768px, 1024px and 1366px
-- [ ] All six photos load and have accurate alt text
+- [ ] All four photos load and have accurate alt text
 - [ ] The project contains no JavaScript
 - [ ] The pull request is merged and the live GitHub Pages link opens on a phone
 
 ## Open items
 
 - [ ] Provide the WhatsApp and phone number
-- [ ] Choose the six gallery photos
+- [ ] Choose the four gallery photos
 - [ ] Approve the headline and About text

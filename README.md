@@ -6,7 +6,7 @@ A responsive one-page website for Hang Fit Tailors, planned as a static HTML and
 
 - `index.html` — semantic page structure and content
 - `style.css` — mobile-first styling and responsive layouts
-- `images/` — owner-approved gallery photos (`outfit-1.jpg` through `outfit-6.jpg`)
+- `images/` — four owner-approved gallery photos (`outfit-1.jpg` through `outfit-4.jpg`)
 
 ## Preview
 
@@ -27,7 +27,7 @@ These are static contract tests; review the page in a browser at the PRD's targe
 The following owner-provided content is still needed:
 
 - WhatsApp and phone number
-- Six business-owned or otherwise permitted gallery photos, with accurate descriptions
+- Four business-owned or otherwise permitted gallery photos, with accurate descriptions
 - Approval of the headline and About text
 
 Do not publish while the gallery and contact links are still marked as pending. Do not add prices, reviews, opening hours, or other unverified business details.
