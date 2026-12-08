@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "accessibility": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "5d83570fc8729519d47a1082d3f803d2775dca8c1de9fcfbd3cd0cd6dc16115e",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
