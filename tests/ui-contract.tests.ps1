@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $htmlPath = Join-Path $projectRoot 'index.html'
-$cssPath = Join-Path $projectRoot 'style.css'
+$cssPath = Join-Path $projectRoot 'assets\css\style.css'
 $html = Get-Content -Raw -Path $htmlPath
 $css = Get-Content -Raw -Path $cssPath
 $passed = 0
@@ -45,7 +45,106 @@ Invoke-UiTest 'Page metadata and stylesheet are present' {
   Assert-Condition ($html -match '<meta\b[^>]*name="viewport"') 'Viewport metadata is missing.'
   Assert-Condition ($html -match '<meta\b[^>]*name="description"') 'Meta description is missing.'
   Assert-Condition ($html -match '<title>[^<]+</title>') 'Page title is missing.'
-  Assert-Condition ($html -match '<link\b[^>]*href="style\.css"') 'Relative stylesheet link is missing.'
+  Assert-Condition ($html -match '<link\b[^>]*href="\./assets/css/style\.css"') 'Relative stylesheet link is missing.'
+}
+
+Invoke-UiTest 'Fashion header includes a brand lockup, navigation, and booking CTA' {
+  $header = [regex]::Match($html, '(?is)<header\b[^>]*>(.*?)</header>')
+  Assert-Condition $header.Success 'Site header is missing.'
+  Assert-Condition ($header.Groups[1].Value -match 'class="brand-lockup"[^>]*href="#home"') 'Home brand lockup is missing.'
+  Assert-Condition ($header.Groups[1].Value -match 'class="brand-mark" aria-hidden="true">HF</span>') 'Decorative brand monogram is missing.'
+  Assert-Condition ($header.Groups[1].Value -match 'class="brand-tagline">Karen · Nairobi</span>') 'Location tagline is missing.'
+  Assert-Condition ($header.Groups[1].Value -match '<nav\b[^>]*aria-label="Main navigation"') 'Accessible main navigation is missing.'
+  Assert-Condition ($header.Groups[1].Value -match 'class="header-cta" href="https://wa\.me/254114135494"') 'Header booking CTA is missing or misdirected.'
+  Assert-Condition ($css -match '(?s)\.site-header\s*\{[^}]*display:\s*grid') 'Header should use a structured responsive layout.'
+  Assert-Condition ($css -match '(?s)\.site-nav a::after\s*\{[^}]*background:\s*var\(--color-gold\)') 'Fashion navigation underline treatment is missing.'
+  Assert-Condition ($css -match '(?s)\.header-cta\s*\{[^}]*border-radius:\s*var\(--radius-control\)') 'Header CTA should use the rounded control treatment.'
+  $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
+  Assert-Condition ($desktopStyles -match '\.site-header\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*auto\s*minmax\(0,\s*1fr\)') 'Desktop header should align brand, navigation, and CTA in one row.'
+}
+
+Invoke-UiTest 'Typography pairs a clean sans-serif with an elegant display face' {
+  Assert-Condition ($css -match '--font-sans:\s*"Avenir Next",\s*"Segoe UI",\s*Arial,\s*sans-serif') 'Modern sans-serif font stack is missing.'
+  Assert-Condition ($css -match '--font-display:\s*"Baskerville",\s*"Palatino Linotype",\s*Georgia,\s*serif') 'Elegant display font stack is missing.'
+  Assert-Condition ($css -match '(?s)body\s*\{[^}]*font-family:\s*var\(--font-sans\)') 'Body should use the clean sans-serif stack.'
+  Assert-Condition ($css -match '(?s)\.hero h1\s*\{[^}]*font-family:\s*var\(--font-display\)[^}]*font-weight:\s*500') 'Hero heading should use the lighter editorial display style.'
+  Assert-Condition ($css -match '(?s)h2,\s*h3\s*\{[^}]*font-family:\s*var\(--font-display\)') 'Section headings should use the editorial display style.'
+  Assert-Condition ($css -notmatch '@import|fonts\.googleapis\.com') 'Typography should not depend on an external font service.'
+}
+
+Invoke-UiTest 'Hero image retains its height and widens on desktop' {
+  $image = [regex]::Match($html, '<img\b[^>]*class="hero-image"[^>]*>')
+  Assert-Condition $image.Success 'Hero image element is missing.'
+  Assert-Condition ($image.Value -match 'src="\./assets/images/header-img\.jpg"') 'Hero image source is missing or not relative.'
+  Assert-Condition ($image.Value -match 'alt="[^"]{20,}"') 'Hero image needs descriptive alt text.'
+  Assert-Condition ($css -match '(?s)\.hero-image\s*\{[^}]*max-width:\s*100%[^}]*height:\s*100%[^}]*max-height:\s*100%[^}]*object-fit:\s*contain') 'Mobile hero image should preserve its full composition.'
+  Assert-Condition ($css -match '(?s)\.hero-visual\s*\{[^}]*height:\s*22rem') 'Mobile hero image height is not capped to the content panel.'
+  Assert-Condition ($css -match '(?s)\.hero-visual\s*\{[^}]*background:\s*transparent') 'Hero image backdrop should be transparent.'
+  Assert-Condition ($css -match '(?s)\.hero-content\s*\{[^}]*min-height:\s*22rem') 'Mobile hero content panel does not match the image height.'
+  $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
+  Assert-Condition ($desktopStyles -match '\.hero-inner\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.2fr\)\s*minmax\(0,\s*0\.8fr\)') 'Desktop hero should give more width to the image.'
+  Assert-Condition ($desktopStyles -match '(?s)\.hero-visual\s*\{[^}]*height:\s*32rem') 'Desktop hero image height is missing.'
+  Assert-Condition ($desktopStyles -match '(?s)\.hero-image\s*\{[^}]*width:\s*100%[^}]*object-fit:\s*cover') 'Desktop hero image should fill its wider frame.'
+  Assert-Condition ($desktopStyles -match '(?s)\.hero-content\s*\{[^}]*min-height:\s*32rem') 'Desktop hero content panel does not match the image height.'
+  Assert-Condition ($css -match '(?s)\.hero-content \.eyebrow::before\s*\{[^}]*background:\s*var\(--color-gold\)') 'Hero should feature the signature gold accent.'
+  Assert-Condition (Test-Path -LiteralPath (Join-Path $projectRoot 'assets\images\header-img.jpg') -PathType Leaf) 'Hero image asset is missing.'
+}
+
+Invoke-UiTest 'Hero and content surfaces have rounded edges' {
+  Assert-Condition ($css -match '--radius-large:\s*2rem') 'Shared large corner radius is missing.'
+  Assert-Condition ($css -match '(?s)\.hero-inner\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Hero panel should have rounded edges.'
+  Assert-Condition ($css -match '(?s)\.service-card\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Service cards should have rounded edges.'
+  Assert-Condition ($css -match '(?s)\.premium-services\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Premium services panel should have rounded edges.'
+  Assert-Condition ($css -match '(?s)\.gallery-placeholder\s*\{[^}]*border-radius:\s*var\(--radius-card\)') 'Gallery placeholders should have rounded edges.'
+}
+
+Invoke-UiTest 'Site uses modern off-white, charcoal, and light gold-accented borders' {
+  Assert-Condition ($css -match '--color-background:\s*#f8f7f3') 'The site background should use a soft white shade.'
+  Assert-Condition ($css -match '--color-surface:\s*#fffefa') 'Cards should use a softly tinted white surface.'
+  Assert-Condition ($css -match '--color-text:\s*#24221f') 'Main text should use charcoal rather than pure black.'
+  Assert-Condition ($css -match '--color-gold:\s*#8a5e08') 'Signature tailoring gold is missing.'
+  Assert-Condition ($css -match '--color-border:\s*#eeeae2') 'Light neutral divider token is missing.'
+  Assert-Condition ($css -match '(?s)body\s*\{[^}]*background:\s*var\(--color-background\)') 'Main site background should be white.'
+  Assert-Condition ($css -match '(?s)\.hero\s*\{[^}]*background:\s*var\(--color-background\)') 'Hero section should blend into the white page.'
+  Assert-Condition ($css -match '(?s)\.gallery-section\s*\{[^}]*background:\s*var\(--color-background\)') 'Gallery section should use the white page background.'
+  Assert-Condition ($css -match '(?s)\.site-footer\s*\{[^}]*background:\s*var\(--color-background\)') 'Footer should use the white page background.'
+  Assert-Condition ($css -notmatch '#ffffff|#000000') 'Pure white or pure black colors remain.'
+}
+
+Invoke-UiTest 'Contact area and footer have a refined closing layout' {
+  Assert-Condition ($html -match 'class="[^"]*\bcontact-section\b[^"]*"') 'Contact section is missing.'
+  Assert-Condition ($html -match 'class="contact-panel"') 'Premium contact panel is missing.'
+  Assert-Condition ($html -match 'id="contact-title"') 'Contact panel heading is missing.'
+  Assert-Condition ($html -match 'class="contact-cta" href="https://wa\.me/254114135494"') 'Contact panel WhatsApp call to action is missing or misdirected.'
+  Assert-Condition ([regex]::Matches($html, 'class="contact-item"').Count -eq 3) 'Contact panel should display three contact details.'
+  Assert-Condition ([regex]::Matches($html, 'class="contact-icon"').Count -eq 2) 'Location and phone details should use icons instead of numbers.'
+  Assert-Condition ($html -notmatch 'class="contact-number"') 'Contact rows should not use editorial numbers.'
+  Assert-Condition ($html -match 'class="footer-inner"') 'Footer layout wrapper is missing.'
+  Assert-Condition ($html -match 'class="footer-brand" href="#home"') 'Footer brand link is missing.'
+  Assert-Condition ($css -match '(?s)\.contact-section\s*\{[^}]*width:\s*100%[^}]*background:\s*var\(--color-green\)') 'Contact area should carry the full-width green background.'
+  Assert-Condition ($css -match '(?s)\.contact-panel\s*\{[^}]*display:\s*grid[^}]*border-radius:\s*var\(--radius-large\)') 'Contact content should use a rounded premium panel.'
+  Assert-Condition ($css -match '(?s)\.contact-item\s*\{[^}]*border-radius:\s*var\(--radius-card\)[^}]*background:\s*rgba\(248,\s*247,\s*243,\s*0\.07\)') 'Contact details should use softly rounded, translucent cards.'
+  Assert-Condition ($css -match '(?s)\.contact-cta:focus-visible\s*\{[^}]*outline:') 'Contact call to action needs a visible keyboard focus state.'
+  Assert-Condition ([regex]::Matches($html, '<svg viewBox="0 0 24 24" focusable="false">').Count -eq 2) 'Location and phone icons should be decorative SVGs.'
+  Assert-Condition ($css -match '(?s)\.footer-inner\s*\{[^}]*display:\s*flex[^}]*justify-content:\s*space-between') 'Footer brand and copyright should align across the footer.'
+  Assert-Condition ($css -match '(?s)\.footer-mark\s*\{[^}]*border-radius:\s*50%') 'Footer monogram should match the rounded brand system.'
+  $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
+  Assert-Condition ($desktopStyles -match '\.contact-panel\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.88fr\)\s*minmax\(0,\s*1\.12fr\)') 'Desktop contact panel should use an asymmetric split layout.'
+}
+
+Invoke-UiTest 'Services section uses editorial typography and refined card details' {
+  Assert-Condition ($html -match 'class="services-heading-copy"') 'Editorial service heading wrapper is missing.'
+  Assert-Condition ($html -match 'class="services-turnaround"') 'Turnaround information should have a dedicated callout.'
+  Assert-Condition ([regex]::Matches($html, 'class="service-index"').Count -eq 3) 'Each service category should have an editorial index.'
+  Assert-Condition ($html -match 'class="premium-heading-copy"') 'Premium services heading wrapper is missing.'
+  Assert-Condition ($css -match '(?s)\.services-header h2\s*\{[^}]*font-size:\s*clamp') 'Service heading needs a responsive display scale.'
+  Assert-Condition ($css -match '(?s)\.service-card\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Service cards should use the larger rounded panel style.'
+  Assert-Condition ($css -match '(?s)\.service-card summary::after\s*\{[^}]*border-radius:\s*50%') 'Accordion indicators should use a rounded outline.'
+  Assert-Condition ([regex]::Matches($html, 'class="premium-card-kicker"').Count -eq 2) 'Optional services should have distinct editorial labels.'
+  Assert-Condition ($css -match '(?s)\.premium-heading \.eyebrow\s*\{[^}]*border-radius:\s*var\(--radius-control\)[^}]*background:\s*#f1ecdf') 'Optional services should use a soft gold pill rather than a hard accent border.'
+  Assert-Condition ($css -notmatch '\.premium-services\s*\{[^}]*border-top:\s*2px solid var\(--color-gold\)') 'Sharp gold border remains on the optional services panel.'
+  $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
+  Assert-Condition ($desktopStyles -match '\.services-header\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.35fr\)\s*minmax\(17rem,\s*0\.65fr\)') 'Desktop service introduction should use an editorial split layout.'
 }
 
 Invoke-UiTest 'Required page parts are present and ordered' {
@@ -148,7 +247,7 @@ Invoke-UiTest 'Required service offerings are listed' {
 }
 
 Invoke-UiTest 'WhatsApp icon links to the number without displaying it in that row' {
-  $whatsAppRow = [regex]::Match($html, '(?is)<p><strong>WhatsApp</strong>(.*?)</p>')
+  $whatsAppRow = [regex]::Match($html, '(?is)<p class="contact-item">\s*<strong>WhatsApp</strong>(.*?)</p>')
   Assert-Condition $whatsAppRow.Success 'WhatsApp contact row is missing.'
   $rowHtml = $whatsAppRow.Groups[1].Value
   Assert-Condition ($rowHtml -match 'href="https://wa\.me/254114135494"') 'WhatsApp icon does not link to the business number.'
@@ -156,13 +255,15 @@ Invoke-UiTest 'WhatsApp icon links to the number without displaying it in that r
   Assert-Condition ($rowHtml -match '<svg\b[^>]*aria-hidden="true"') 'WhatsApp SVG should be hidden from assistive technology.'
   $visibleRowText = [regex]::Replace($rowHtml, '(?is)<[^>]+>', ' ')
   Assert-Condition ($visibleRowText -notmatch '\+?254114135494') 'WhatsApp number should not be printed in the WhatsApp row.'
-  Assert-Condition ($html -match '(?is)<p><strong>Phone</strong>.*?\+254114135494') 'Phone number should remain in the Phone row.'
+  Assert-Condition ($html -match '(?is)<p class="contact-item">\s*<span class="contact-icon"[^>]*>.*?</span>\s*<strong>Phone</strong>\s*<span class="contact-value">\+254114135494') 'Phone number should remain in the Phone row.'
 }
 
 Invoke-UiTest 'Gallery has four valid image slots' {
   $galleryMatch = [regex]::Match($html, '(?is)<section\b[^>]*id="gallery"[^>]*>(.*?)</section>')
   Assert-Condition $galleryMatch.Success 'Gallery section is missing.'
   $gallery = $galleryMatch.Groups[1].Value
+  Assert-Condition ($gallery -match 'class="gallery-slider" role="region" aria-label="Gallery photo slider" tabindex="0"') 'Gallery slider should have an accessible name and keyboard focus.'
+  Assert-Condition ($gallery -match 'class="gallery-scroll-hint"') 'Visible gallery scroll instructions are missing.'
   $images = @([regex]::Matches($gallery, '(?is)<img\b[^>]*>'))
   $placeholders = @([regex]::Matches($gallery, '(?is)<div\b[^>]*class="[^"]*\bgallery-placeholder\b[^"]*"[^>]*>'))
 
@@ -188,7 +289,7 @@ Invoke-UiTest 'Page contains no JavaScript' {
   Assert-Condition ($html -notmatch '(?i)\bon[a-z]+\s*=') 'Inline JavaScript event handler found in the HTML.'
 }
 
-Invoke-UiTest 'CSS provides responsive service grid and fixed two-column gallery' {
+Invoke-UiTest 'CSS provides responsive service grid and scrollable gallery slider' {
   $firstMediaQuery = $css.IndexOf('@media', [StringComparison]::Ordinal)
   Assert-Condition ($firstMediaQuery -ge 0) 'Responsive media queries are missing.'
   $baseStyles = $css.Substring(0, $firstMediaQuery)
@@ -201,10 +302,13 @@ Invoke-UiTest 'CSS provides responsive service grid and fixed two-column gallery
     '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)'
   ).Groups[1].Value
   Assert-Condition ($baseStyles -match '(?s)\.card-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)') 'Single-column mobile service grid is missing.'
-  Assert-Condition ($baseStyles -match '(?s)\.gallery-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)') 'Two-column gallery grid is missing.'
+  Assert-Condition ($baseStyles -match '(?s)\.gallery-slider\s*\{[^}]*grid-auto-columns:\s*88%[^}]*grid-auto-flow:\s*column[^}]*overflow-x:\s*auto[^}]*scroll-snap-type:\s*x mandatory') 'Scrollable, snap-aligned mobile gallery is missing.'
   Assert-Condition ($tabletStyles -match 'grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)') 'Two-column 600px layout is missing.'
   Assert-Condition ($desktopStyles -match '\.card-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)') 'Three-column 900px service layout is missing.'
-  Assert-Condition ($tabletStyles -notmatch '\.gallery-grid\s*\{[^}]*grid-template-columns' -and $desktopStyles -notmatch '\.gallery-grid\s*\{[^}]*grid-template-columns') 'Gallery columns should remain fixed at two across breakpoints.'
+  Assert-Condition ($tabletStyles -match '(?s)\.gallery-slider\s*\{[^}]*grid-auto-columns:\s*80%') 'Tablet gallery cards should remain large while scrolling.'
+  Assert-Condition ($desktopStyles -match '(?s)\.gallery-slider\s*\{[^}]*grid-auto-columns:\s*74%') 'Desktop gallery cards should remain large while scrolling.'
+  Assert-Condition ($css -match '(?s)\.gallery-slider::-webkit-scrollbar-thumb\s*\{[^}]*background:\s*var\(--color-gold\)') 'Visible gallery scrollbar styling is missing.'
+  Assert-Condition ($css -match '(?s)\.gallery-slider:focus-visible\s*\{[^}]*outline:') 'Keyboard focus styling for the gallery slider is missing.'
   Assert-Condition ($css -match '@media\s*\(min-width:\s*1200px\)') '1200px layout breakpoint is missing.'
   Assert-Condition ($css -match '--content-width:\s*71\.25rem') '1140px content maximum is missing.'
 }

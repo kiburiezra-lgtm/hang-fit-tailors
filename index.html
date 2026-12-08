@@ -6,25 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Custom tailoring at Hang Fit Tailors, Karen Town Centre, Nairobi.">
   <title>Hang Fit Tailors | Custom Tailoring in Karen</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body>
   <header class="site-header">
-    <a class="business-name" href="#home">Hang Fit Tailors</a>
+    <a class="brand-lockup" href="#home">
+      <span class="brand-mark" aria-hidden="true">HF</span>
+      <span class="brand-copy">
+        <span class="business-name">Hang Fit Tailors</span>
+        <span class="brand-tagline">Karen · Nairobi</span>
+      </span>
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#services">Services</a>
       <a href="#gallery">Gallery</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="header-cta" href="https://wa.me/254114135494" target="_blank"
+      rel="noopener noreferrer">Book a fitting</a>
   </header>
 
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-visual">
-          <span class="hero-visual-label">Approved Hang Fit outfit photo goes here</span>
+          <img class="hero-image" src="./assets/images/header-img.jpg"
+            alt="Warmly lit fashion boutique interior with neatly arranged shirts and jackets on wooden racks, viewed between hanging garments">
         </div>
         <div class="hero-content">
           <p class="eyebrow">Karen Town Centre, Nairobi</p>
@@ -40,11 +49,19 @@
 
     <section class="content-section services-section" id="services" aria-labelledby="services-title">
       <div class="section-heading services-header">
-        <h2 id="services-title">Tailoring, Alterations &amp; Repairs</h2>
-        <p>48-hour standard turnaround &bull; Same-day express available on request</p>
+        <div class="services-heading-copy">
+          <p class="eyebrow">The Hang Fit Atelier &bull; Karen</p>
+          <h2 id="services-title">Tailoring, Alterations &amp; Repairs</h2>
+        </div>
+        <div class="services-turnaround">
+          <p class="turnaround-label">A considered turnaround</p>
+          <p class="turnaround-main">48-hour standard turnaround</p>
+          <p class="turnaround-note">Same-day express available on request</p>
+        </div>
       </div>
       <div class="card-grid">
         <article class="service-card">
+          <p class="service-index"><span>01</span> Alterations</p>
           <h3>Everyday Alterations</h3>
           <p class="card-subtitle">Precision fit and length adjustments</p>
 
@@ -66,6 +83,7 @@
           </details>
         </article>
         <article class="service-card">
+          <p class="service-index"><span>02</span> Restoration</p>
           <h3>Clothing Repairs</h3>
           <p class="card-subtitle">Mending and restoration to extend garment life</p>
 
@@ -87,6 +105,7 @@
           </details>
         </article>
         <article class="service-card">
+          <p class="service-index"><span>03</span> Made to measure</p>
           <h3>Official &amp; Custom Wear</h3>
           <p class="card-subtitle">Bespoke tailoring, formalwear, and bulk orders</p>
 
@@ -121,16 +140,20 @@
       </div>
       <section class="premium-services" aria-labelledby="premium-title">
         <div class="premium-heading">
-          <p class="eyebrow">Optional services</p>
-          <h3 id="premium-title">Premium Services</h3>
-          <p>Save time with express orders and convenient at-home service.</p>
+          <div class="premium-heading-copy">
+            <p class="eyebrow">Optional services</p>
+            <h3 id="premium-title">Premium Services</h3>
+          </div>
+          <p class="premium-intro">Save time with express orders and convenient at-home service.</p>
         </div>
         <div class="premium-grid">
           <article class="premium-card">
+            <p class="premium-card-kicker"><span>01</span> Priority turnaround</p>
             <h4>Express Orders <span class="price">20% extra fee</span></h4>
             <p>Available on request. A 20% fee is added to the standard service price.</p>
           </article>
           <article class="premium-card">
+            <p class="premium-card-kicker"><span>02</span> At-home convenience</p>
             <h4>Door-to-Door Service <span class="price">Location-based logistics fee</span></h4>
             <p>We can come to you to save you a trip. A logistics fee applies and depends on your location.</p>
           </article>
@@ -144,11 +167,14 @@
     </section>
 
     <section class="content-section gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <div class="section-heading">
-        <p class="eyebrow">Made at Hang Fit Tailors</p>
-        <h2 id="gallery-title">Gallery</h2>
+      <div class="section-heading gallery-heading">
+        <div>
+          <p class="eyebrow">Made at Hang Fit Tailors</p>
+          <h2 id="gallery-title">Gallery</h2>
+        </div>
+        <p class="gallery-scroll-hint"><span>04</span> Scroll to explore <span aria-hidden="true">&rarr;</span></p>
       </div>
-      <div class="gallery-grid" aria-label="Gallery photo slots">
+      <div class="gallery-slider" role="region" aria-label="Gallery photo slider" tabindex="0">
         <div class="gallery-placeholder">Approved photo 1 pending</div>
         <div class="gallery-placeholder">Approved photo 2 pending</div>
         <div class="gallery-placeholder">Approved photo 3 pending</div>
@@ -167,31 +193,61 @@
       </p>
     </section>
 
-    <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading">
-        <p class="eyebrow">Visit or get in touch</p>
-        <h2 id="contact-title">Contact</h2>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div class="contact-intro">
+          <p class="eyebrow">Visit or get in touch</p>
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-copy">Fittings, alterations, repairs or a custom piece—talk us through what you need.</p>
+          <a class="contact-cta" href="https://wa.me/254114135494" target="_blank"
+            rel="noopener noreferrer">Start a WhatsApp conversation <span aria-hidden="true">&rarr;</span></a>
+          <p class="contact-signature"><span class="contact-signature-mark" aria-hidden="true">HF</span>Karen · Nairobi</p>
+        </div>
+        <address class="contact-details">
+          <p class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M19 10.5c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10.5" r="2.2" />
+              </svg>
+            </span>
+            <strong>Location</strong>
+            <span class="contact-value">Karen Town Centre, Nairobi</span>
+          </p>
+          <p class="contact-item">
+            <strong>WhatsApp</strong>
+            <a class="whatsapp-link" href="https://wa.me/254114135494" target="_blank"
+              rel="noopener noreferrer" aria-label="Message Hang Fit Tailors on WhatsApp">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path fill="#25d366"
+                  d="M16 2.7C8.7 2.7 2.8 8.2 2.8 15c0 2.3.7 4.5 2 6.4L3.4 28l7-1.8c1.7.8 3.6 1.2 5.6 1.2 7.3 0 13.2-5.5 13.2-12.3S23.3 2.7 16 2.7z" />
+                <path fill="none" stroke="#173c32" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 9.3c-.5-.2-1.1-.1-1.5.4-.5.5-.8 1.2-.8 2 0 2.8 4.5 7.7 8.7 9.1.8.3 1.5.2 2.1-.2.6-.4 1-1.1 1-1.7 0-.3-.2-.6-.5-.8l-2-1.2c-.4-.2-.7-.2-1 .2l-.8.9c-.2.2-.5.3-.8.1-1.3-.6-2.5-1.7-3.3-2.9-.2-.3-.2-.6.1-.9l.8-.8c.3-.3.3-.6.1-1l-1.2-2c-.2-.4-.5-.7-.9-.9z" />
+              </svg>
+            </a>
+          </p>
+          <p class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M21 16.4v3a2 2 0 0 1-2.2 2 18.8 18.8 0 0 1-8.2-2.9 18.4 18.4 0 0 1-5.7-5.7A18.8 18.8 0 0 1 2 4.6a2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 10.2a15 15 0 0 0 5.8 5.8l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.1 1.4Z" />
+              </svg>
+            </span>
+            <strong>Phone</strong>
+            <span class="contact-value">+254114135494</span>
+          </p>
+        </address>
       </div>
-      <address>
-        <p><strong>Location</strong><br>Karen Town Centre, Nairobi</p>
-        <p><strong>WhatsApp</strong><br>
-          <a class="whatsapp-link" href="https://wa.me/254114135494" target="_blank"
-            rel="noopener noreferrer" aria-label="Message Hang Fit Tailors on WhatsApp">
-            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-              <path fill="#25d366"
-                d="M16 2.7C8.7 2.7 2.8 8.2 2.8 15c0 2.3.7 4.5 2 6.4L3.4 28l7-1.8c1.7.8 3.6 1.2 5.6 1.2 7.3 0 13.2-5.5 13.2-12.3S23.3 2.7 16 2.7z" />
-              <path fill="none" stroke="#173c32" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M11 9.3c-.5-.2-1.1-.1-1.5.4-.5.5-.8 1.2-.8 2 0 2.8 4.5 7.7 8.7 9.1.8.3 1.5.2 2.1-.2.6-.4 1-1.1 1-1.7 0-.3-.2-.6-.5-.8l-2-1.2c-.4-.2-.7-.2-1 .2l-.8.9c-.2.2-.5.3-.8.1-1.3-.6-2.5-1.7-3.3-2.9-.2-.3-.2-.6.1-.9l.8-.8c.3-.3.3-.6.1-1l-1.2-2c-.2-.4-.5-.7-.9-.9z" />
-            </svg>
-          </a>
-        </p>
-        <p><strong>Phone</strong><br>+254114135494.</p>
-      </address>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Hang Fit Tailors &copy; 2026</p>
+    <div class="footer-inner">
+      <a class="footer-brand" href="#home">
+        <span class="footer-mark" aria-hidden="true">HF</span>
+        <span>Hang Fit Tailors</span>
+      </a>
+      <p>&copy; 2026 Hang Fit Tailors</p>
+    </div>
   </footer>
 </body>
 
