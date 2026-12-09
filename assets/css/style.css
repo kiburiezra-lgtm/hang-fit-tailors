@@ -701,36 +701,194 @@ h3 {
   background: var(--color-background);
 }
 
-.gallery-placeholder {
-  display: grid;
+.gallery-card {
+  position: relative;
   min-width: 0;
-  min-height: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  place-items: center;
-  padding: 0.5rem;
-  border: 1px solid var(--color-border);
+  margin: 0;
   border-radius: var(--radius-card);
   background: var(--color-subtle);
-  color: var(--color-text);
-  font-size: 0.9rem;
   scroll-snap-align: start;
-  text-align: center;
 }
 
-.gallery-slider img {
+.gallery-card img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-card);
-  scroll-snap-align: start;
+  object-position: center;
+}
+
+.gallery-card--repair img {
+  object-position: center 58%;
+}
+
+.gallery-card--packaging img {
+  object-position: center 68%;
+}
+
+.gallery-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 0.15rem;
+  padding: 3.5rem 1.25rem 1.25rem;
+  background: linear-gradient(transparent, rgba(25, 34, 30, 0.8));
+  color: var(--color-background);
+}
+
+.gallery-caption span {
+  color: #e6d6ad;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gallery-caption strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
 }
 
 .about-copy {
-  max-width: 42rem;
+  display: grid;
+  max-width: 46rem;
+  gap: 1rem;
   margin: 0;
-  font-size: 1.1rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.about-copy p {
+  margin: 0;
+}
+
+.about-copy .about-lead {
+  color: var(--color-green);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.about-more {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.about-more summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-green);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.about-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-more summary::after {
+  width: 0.65rem;
+  height: 0.65rem;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) center / 100% 1px no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) center / 1px 100% no-repeat;
+  content: "";
+}
+
+.about-more[open] summary::after {
+  background: linear-gradient(var(--color-gold), var(--color-gold)) center / 100% 1px no-repeat;
+}
+
+.about-more summary:hover {
+  border-color: var(--color-green);
+  background: var(--color-surface);
+}
+
+.about-more summary:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.about-more-content {
+  display: grid;
+  gap: 0.9rem;
+  color: var(--color-muted);
+}
+
+.about-more-content p {
+  margin: 0;
+}
+
+.about-image-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-subtle);
+  box-shadow: 0 1rem 2.5rem rgba(36, 34, 31, 0.08);
+}
+
+.about-image-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.about-image-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 0.15rem;
+  padding: 3.5rem 1.25rem 1.25rem;
+  background: linear-gradient(transparent, rgba(25, 34, 30, 0.78));
+  color: var(--color-background);
+}
+
+.about-image-caption span {
+  color: #e6d6ad;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-image-caption strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.1;
 }
 
 .contact-section {
@@ -766,7 +924,7 @@ h3 {
 }
 
 .contact-intro h2 {
-  max-width: 5ch;
+  max-width: 9ch;
   margin: 0.9rem 0 0;
   color: var(--color-background);
   font-size: clamp(3.2rem, 10vw, 4.7rem);
@@ -784,21 +942,23 @@ h3 {
 
 .contact-cta {
   display: inline-flex;
-  min-height: 2.9rem;
+  min-height: 3.25rem;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 1rem;
+  padding: 0.75rem 1.15rem;
   border-radius: var(--radius-control);
   background: var(--color-background);
   color: var(--color-green);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .contact-cta:hover {
   background: #f1ecdf;
   color: var(--color-green);
+  transform: translateY(-2px);
 }
 
 .contact-cta:focus-visible {
@@ -896,34 +1056,19 @@ h3 {
 .contact-value {
   color: #e0e5e1;
   font-size: 0.88rem;
+  text-decoration: none;
 }
 
-.whatsapp-link {
-  display: inline-flex;
-  width: 2.75rem;
-  height: 2.75rem;
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--color-background);
+a.contact-value:hover {
   color: var(--color-background);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.whatsapp-link:hover {
-  background: #f1ecdf;
-}
-
-.whatsapp-link:focus-visible {
-  outline: 3px solid #dfc788;
+a.contact-value:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid #dfc788;
   outline-offset: 3px;
-}
-
-.whatsapp-link svg {
-  display: block;
-  width: 2rem;
-  height: 2rem;
 }
 
 .site-footer {
@@ -1060,6 +1205,10 @@ h3 {
     font-size: clamp(3.2rem, 4vw, 4.4rem);
   }
 
+  .about-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(16rem, 0.92fr);
+  }
+
   .contact-panel {
     grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
     gap: 1.25rem;
@@ -1099,11 +1248,6 @@ h3 {
 
   .contact-value {
     grid-column: 3;
-    grid-row: 1;
-  }
-
-  .whatsapp-link {
-    grid-column: 1;
     grid-row: 1;
   }
 

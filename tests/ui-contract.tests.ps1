@@ -55,6 +55,7 @@ Invoke-UiTest 'Fashion header includes a brand lockup, navigation, and booking C
   Assert-Condition ($header.Groups[1].Value -match 'class="brand-mark" aria-hidden="true">HF</span>') 'Decorative brand monogram is missing.'
   Assert-Condition ($header.Groups[1].Value -match 'class="brand-tagline">Karen · Nairobi</span>') 'Location tagline is missing.'
   Assert-Condition ($header.Groups[1].Value -match '<nav\b[^>]*aria-label="Main navigation"') 'Accessible main navigation is missing.'
+  Assert-Condition ($header.Groups[1].Value -notmatch 'href="#work"') 'Main navigation should not link to the removed work showcase.'
   Assert-Condition ($header.Groups[1].Value -match 'class="header-cta" href="https://wa\.me/254114135494"') 'Header booking CTA is missing or misdirected.'
   Assert-Condition ($css -match '(?s)\.site-header\s*\{[^}]*display:\s*grid') 'Header should use a structured responsive layout.'
   Assert-Condition ($css -match '(?s)\.site-nav a::after\s*\{[^}]*background:\s*var\(--color-gold\)') 'Fashion navigation underline treatment is missing.'
@@ -95,7 +96,7 @@ Invoke-UiTest 'Hero and content surfaces have rounded edges' {
   Assert-Condition ($css -match '(?s)\.hero-inner\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Hero panel should have rounded edges.'
   Assert-Condition ($css -match '(?s)\.service-card\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Service cards should have rounded edges.'
   Assert-Condition ($css -match '(?s)\.premium-services\s*\{[^}]*border-radius:\s*var\(--radius-large\)') 'Premium services panel should have rounded edges.'
-  Assert-Condition ($css -match '(?s)\.gallery-placeholder\s*\{[^}]*border-radius:\s*var\(--radius-card\)') 'Gallery placeholders should have rounded edges.'
+  Assert-Condition ($css -match '(?s)\.gallery-card\s*\{[^}]*border-radius:\s*var\(--radius-card\)') 'Gallery image cards should have rounded edges.'
 }
 
 Invoke-UiTest 'Site uses modern off-white, charcoal, and light gold-accented borders' {
@@ -115,8 +116,9 @@ Invoke-UiTest 'Contact area and footer have a refined closing layout' {
   Assert-Condition ($html -match 'class="[^"]*\bcontact-section\b[^"]*"') 'Contact section is missing.'
   Assert-Condition ($html -match 'class="contact-panel"') 'Premium contact panel is missing.'
   Assert-Condition ($html -match 'id="contact-title"') 'Contact panel heading is missing.'
-  Assert-Condition ($html -match 'class="contact-cta" href="https://wa\.me/254114135494"') 'Contact panel WhatsApp call to action is missing or misdirected.'
-  Assert-Condition ([regex]::Matches($html, 'class="contact-item"').Count -eq 3) 'Contact panel should display three contact details.'
+  Assert-Condition ($html -match 'class="contact-cta" href="https://wa\.me/254114135494"[^>]*>Book your fitting on WhatsApp') 'Contact panel booking call to action is missing or misdirected.'
+  Assert-Condition ($html -match 'Let’s make it fit\.') 'Contact panel should use an inviting booking message.'
+  Assert-Condition ([regex]::Matches($html, 'class="contact-item"').Count -eq 2) 'Contact panel should display location and phone details.'
   Assert-Condition ([regex]::Matches($html, 'class="contact-icon"').Count -eq 2) 'Location and phone details should use icons instead of numbers.'
   Assert-Condition ($html -notmatch 'class="contact-number"') 'Contact rows should not use editorial numbers.'
   Assert-Condition ($html -match 'class="footer-inner"') 'Footer layout wrapper is missing.'
@@ -145,6 +147,35 @@ Invoke-UiTest 'Services section uses editorial typography and refined card detai
   Assert-Condition ($css -notmatch '\.premium-services\s*\{[^}]*border-top:\s*2px solid var\(--color-gold\)') 'Sharp gold border remains on the optional services panel.'
   $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
   Assert-Condition ($desktopStyles -match '\.services-header\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.35fr\)\s*minmax\(17rem,\s*0\.65fr\)') 'Desktop service introduction should use an editorial split layout.'
+}
+
+Invoke-UiTest 'About section pairs the family tailoring story with an image card' {
+  $about = [regex]::Match($html, '(?is)<section\b[^>]*id="about"[^>]*>(.*?)</section>')
+  Assert-Condition $about.Success 'About section is missing.'
+  Assert-Condition ($about.Groups[1].Value -match 'id="about-title"') 'About section heading is missing.'
+  Assert-Condition ($about.Groups[1].Value -match 'class="about-lead">The right outfit can turn a moment into a memory\.') 'About summary should open with a compelling hook.'
+  $aboutSummary = [regex]::Match($about.Groups[1].Value, '(?is)<div class="about-copy">(.*?)<details class="about-more">').Groups[1].Value
+  Assert-Condition ($aboutSummary -match 'occasions you celebrate and the everyday in between') 'About summary should continue the hook with a personal, relatable promise.'
+  Assert-Condition ($aboutSummary -notmatch 'Ankara dresses|senator shirts|bomber jackets') 'About summary should leave specific garment details for the expanded story.'
+  Assert-Condition ($about.Groups[1].Value -match 'class="about-more">\s*<summary>Read more about Hang Fit Tailors</summary>') 'About section should provide a native Read More disclosure.'
+  Assert-Condition ($about.Groups[1].Value -match 'every piece begins with your idea') 'Expanded story should continue by explaining the tailoring process.'
+  Assert-Condition ($about.Groups[1].Value -match 'your partner or your little ones') 'Expanded about story should describe tailoring for the family.'
+  Assert-Condition ($about.Groups[1].Value -match 'palazzo two-pieces, Ankara dresses') 'Expanded about story should describe the featured custom garments.'
+  Assert-Condition ($about.Groups[1].Value -match 'professional alterations and repairs') 'Expanded about story should describe alteration and repair services.'
+  Assert-Condition ($about.Groups[1].Value -match 'class="about-image-card"') 'About image card is missing.'
+  Assert-Condition ($about.Groups[1].Value -match 'src="\./assets/images/measurements-img\.jpg"[^>]*alt="[^"]+"') 'About image needs a valid source and descriptive alt text.'
+  Assert-Condition ($about.Groups[1].Value -match 'class="about-image-caption"') 'About image caption is missing.'
+  Assert-Condition ($css -match '(?s)\.about-layout\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)') 'About content should stack on narrow viewports.'
+  Assert-Condition ($css -match '(?s)\.about-image-card\s*\{[^}]*aspect-ratio:\s*4\s*/\s*3[^}]*border-radius:\s*var\(--radius-large\)') 'About image should be presented in a rounded image card.'
+  Assert-Condition ($css -match '(?s)\.about-more summary:focus-visible\s*\{[^}]*outline:') 'Read More control needs a visible keyboard focus state.'
+  $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
+  Assert-Condition ($desktopStyles -match '\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.08fr\)\s*minmax\(16rem,\s*0\.92fr\)') 'Desktop about copy and image should sit side by side.'
+}
+
+Invoke-UiTest 'Selected commissions section is removed cleanly' {
+  Assert-Condition ($html -notmatch 'id="work"') 'Selected commissions section should be removed.'
+  Assert-Condition ($html -notmatch 'href="#work"') 'Navigation should not link to the removed section.'
+  Assert-Condition ($css -notmatch '\.work-(section|heading|intro|projects|project|clients|client-list|gallery-link)\b') 'Styles for the removed section should be removed.'
 }
 
 Invoke-UiTest 'Required page parts are present and ordered' {
@@ -235,7 +266,8 @@ Invoke-UiTest 'Required service offerings are listed' {
   )) {
     Assert-Condition ($html.Contains($service)) "Required service content is missing: $service"
   }
-  Assert-Condition ([regex]::Matches($html, '(?i)<details\b').Count -eq 13) 'Expected 13 expandable service details.'
+  $services = [regex]::Match($html, '(?is)<section\b[^>]*id="services"[^>]*>(.*?)</section>')
+  Assert-Condition ([regex]::Matches($services.Groups[1].Value, '(?i)<details\b').Count -eq 13) 'Expected 13 expandable service details.'
   Assert-Condition ($html -match 'href="https://wa\.me/254114135494"[^>]*>\s*Ask about services on WhatsApp') 'Services WhatsApp CTA is missing or misdirected.'
   Assert-Condition ($css -match '\.service-card summary::after') 'Expandable service rows need a visible indicator.'
 
@@ -246,41 +278,41 @@ Invoke-UiTest 'Required service offerings are listed' {
   Assert-Condition ([regex]::Matches($html, '(?i)class="premium-card"').Count -eq 2) 'Premium Services should display two standalone options.'
 }
 
-Invoke-UiTest 'WhatsApp icon links to the number without displaying it in that row' {
-  $whatsAppRow = [regex]::Match($html, '(?is)<p class="contact-item">\s*<strong>WhatsApp</strong>(.*?)</p>')
-  Assert-Condition $whatsAppRow.Success 'WhatsApp contact row is missing.'
-  $rowHtml = $whatsAppRow.Groups[1].Value
-  Assert-Condition ($rowHtml -match 'href="https://wa\.me/254114135494"') 'WhatsApp icon does not link to the business number.'
-  Assert-Condition ($rowHtml -match 'aria-label="Message Hang Fit Tailors on WhatsApp"') 'WhatsApp icon is missing an accessible name.'
-  Assert-Condition ($rowHtml -match '<svg\b[^>]*aria-hidden="true"') 'WhatsApp SVG should be hidden from assistive technology.'
-  $visibleRowText = [regex]::Replace($rowHtml, '(?is)<[^>]+>', ' ')
-  Assert-Condition ($visibleRowText -notmatch '\+?254114135494') 'WhatsApp number should not be printed in the WhatsApp row.'
-  Assert-Condition ($html -match '(?is)<p class="contact-item">\s*<span class="contact-icon"[^>]*>.*?</span>\s*<strong>Phone</strong>\s*<span class="contact-value">\+254114135494') 'Phone number should remain in the Phone row.'
+Invoke-UiTest 'Contact CTA directs visitors to booking and calling' {
+  Assert-Condition ($html -match 'href="https://wa\.me/254114135494"[^>]*>Book your fitting on WhatsApp') 'Booking CTA does not direct visitors to business WhatsApp.'
+  Assert-Condition ($html -match 'aria-labelledby="contact-title"') 'Contact call to action should have a labelled section.'
+  Assert-Condition ($html -match 'href="tel:\+254114135494"> \+254 114 135 494|href="tel:\+254114135494">\+254 114 135 494') 'Phone number should be a working telephone link.'
+  Assert-Condition ($html -match '<strong>Location</strong>\s*<span class="contact-value">Karen Town Centre, Nairobi') 'Location should remain visible in the CTA.'
+  Assert-Condition ($html -notmatch 'class="whatsapp-link"') 'Redundant WhatsApp contact icon should not remain beside the primary CTA.'
 }
 
-Invoke-UiTest 'Gallery has four valid image slots' {
+Invoke-UiTest 'Gallery slider uses the provided images with captions and alt text' {
   $galleryMatch = [regex]::Match($html, '(?is)<section\b[^>]*id="gallery"[^>]*>(.*?)</section>')
   Assert-Condition $galleryMatch.Success 'Gallery section is missing.'
   $gallery = $galleryMatch.Groups[1].Value
   Assert-Condition ($gallery -match 'class="gallery-slider" role="region" aria-label="Gallery photo slider" tabindex="0"') 'Gallery slider should have an accessible name and keyboard focus.'
   Assert-Condition ($gallery -match 'class="gallery-scroll-hint"') 'Visible gallery scroll instructions are missing.'
   $images = @([regex]::Matches($gallery, '(?is)<img\b[^>]*>'))
-  $placeholders = @([regex]::Matches($gallery, '(?is)<div\b[^>]*class="[^"]*\bgallery-placeholder\b[^"]*"[^>]*>'))
+  $expectedSources = @(
+    './assets/images/measurements-img.jpg',
+    './assets/images/cutting-img.jpg',
+    './assets/images/repair-img.jpg',
+    './assets/images/packaging-img.jpg'
+  )
+  Assert-Condition ($images.Count -eq $expectedSources.Count) 'Gallery should contain all four supplied images.'
+  Assert-Condition ([regex]::Matches($gallery, '(?is)<figure\b[^>]*class="gallery-card"').Count -eq 4) 'Each gallery image should have its own figure card.'
+  Assert-Condition ([regex]::Matches($gallery, '(?is)<figcaption\b[^>]*class="gallery-caption"').Count -eq 4) 'Each gallery card should have a descriptive caption.'
+  Assert-Condition ($gallery -notmatch 'gallery-placeholder|pending') 'Gallery still contains placeholder content.'
 
-  if ($images.Count -eq 4) {
-    $expectedSources = 1..4 | ForEach-Object { "images/outfit-$_.jpg" }
-    for ($index = 0; $index -lt $images.Count; $index++) {
-      $image = $images[$index].Value
-      $sourceMatch = [regex]::Match($image, '\bsrc="([^"]+)"')
-      $altMatch = [regex]::Match($image, '\balt="([^"]+)"')
-      Assert-Condition ($sourceMatch.Success -and $sourceMatch.Groups[1].Value -eq $expectedSources[$index]) "Unexpected gallery source at position $($index + 1)."
-      Assert-Condition ($altMatch.Success -and -not [string]::IsNullOrWhiteSpace($altMatch.Groups[1].Value)) "Gallery image $($index + 1) needs descriptive alt text."
-      $imagePath = Join-Path $projectRoot ($sourceMatch.Groups[1].Value -replace '/', '\')
-      Assert-Condition (Test-Path -LiteralPath $imagePath -PathType Leaf) "Gallery image file is missing: $($sourceMatch.Groups[1].Value)"
-    }
-  }
-  else {
-    Assert-Condition ($images.Count -eq 0 -and $placeholders.Count -eq 4) 'Expected four approved images or four pending gallery placeholders.'
+  for ($index = 0; $index -lt $images.Count; $index++) {
+    $image = $images[$index].Value
+    $sourceMatch = [regex]::Match($image, '\bsrc="([^"]+)"')
+    $altMatch = [regex]::Match($image, '\balt="([^"]+)"')
+    Assert-Condition ($sourceMatch.Success -and $sourceMatch.Groups[1].Value -eq $expectedSources[$index]) "Unexpected gallery source at position $($index + 1)."
+    Assert-Condition ($altMatch.Success -and -not [string]::IsNullOrWhiteSpace($altMatch.Groups[1].Value)) "Gallery image $($index + 1) needs descriptive alt text."
+    Assert-Condition ($image -match '\bloading="lazy"') "Gallery image $($index + 1) should load lazily."
+    $imagePath = Join-Path $projectRoot ($sourceMatch.Groups[1].Value -replace '/', '\')
+    Assert-Condition (Test-Path -LiteralPath $imagePath -PathType Leaf) "Gallery image file is missing: $($sourceMatch.Groups[1].Value)"
   }
 }
 
