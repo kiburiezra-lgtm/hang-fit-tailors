@@ -123,13 +123,18 @@ Invoke-UiTest 'Contact area and footer have a refined closing layout' {
   Assert-Condition ($html -notmatch 'class="contact-number"') 'Contact rows should not use editorial numbers.'
   Assert-Condition ($html -match 'class="footer-inner"') 'Footer layout wrapper is missing.'
   Assert-Condition ($html -match 'class="footer-brand" href="#home"') 'Footer brand link is missing.'
+  Assert-Condition ($html -match 'class="footer-nav" aria-label="Footer navigation"') 'Accessible footer navigation is missing.'
+  Assert-Condition ($html -match 'class="footer-back-to-top" href="#home"') 'Footer back-to-top link is missing.'
   Assert-Condition ($css -match '(?s)\.contact-section\s*\{[^}]*width:\s*100%[^}]*background:\s*var\(--color-green\)') 'Contact area should carry the full-width green background.'
   Assert-Condition ($css -match '(?s)\.contact-panel\s*\{[^}]*display:\s*grid[^}]*border-radius:\s*var\(--radius-large\)') 'Contact content should use a rounded premium panel.'
   Assert-Condition ($css -match '(?s)\.contact-item\s*\{[^}]*border-radius:\s*var\(--radius-card\)[^}]*background:\s*rgba\(248,\s*247,\s*243,\s*0\.07\)') 'Contact details should use softly rounded, translucent cards.'
   Assert-Condition ($css -match '(?s)\.contact-cta:focus-visible\s*\{[^}]*outline:') 'Contact call to action needs a visible keyboard focus state.'
   Assert-Condition ([regex]::Matches($html, '<svg viewBox="0 0 24 24" focusable="false">').Count -eq 2) 'Location and phone icons should be decorative SVGs.'
-  Assert-Condition ($css -match '(?s)\.footer-inner\s*\{[^}]*display:\s*flex[^}]*justify-content:\s*space-between') 'Footer brand and copyright should align across the footer.'
+  Assert-Condition ($css -match '(?s)\.footer-inner\s*\{[^}]*display:\s*grid') 'Footer should use a structured responsive layout.'
+  Assert-Condition ($css -match '(?s)\.footer-nav-list\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap') 'Footer navigation should wrap cleanly on narrow screens.'
   Assert-Condition ($css -match '(?s)\.footer-mark\s*\{[^}]*border-radius:\s*50%') 'Footer monogram should match the rounded brand system.'
+  $tabletStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*600px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
+  Assert-Condition ($tabletStyles -match '\.footer-main\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.8fr\)\s*minmax\(0,\s*1\.2fr\)') 'Footer brand and links should align in columns on wider screens.'
   $desktopStyles = [regex]::Match($css, '(?s)@media\s*\(min-width:\s*900px\)\s*\{(.*?)(?=@media|$)').Groups[1].Value
   Assert-Condition ($desktopStyles -match '\.contact-panel\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.88fr\)\s*minmax\(0,\s*1\.12fr\)') 'Desktop contact panel should use an asymmetric split layout.'
 }
@@ -203,6 +208,12 @@ Invoke-UiTest 'Footer displays the copyright symbol and year' {
   Assert-Condition ($footer.Groups[1].Value -match '&copy;|©') 'Copyright symbol is missing from the footer.'
   Assert-Condition ($footer.Groups[1].Value -match '2026') 'Footer year is missing.'
   Assert-Condition ($footer.Groups[1].Value -notmatch '&middot;|·') 'Dot separator remains in the footer.'
+  $footerNav = [regex]::Match($footer.Groups[1].Value, '(?is)<nav\b[^>]*class="footer-nav"[^>]*>(.*?)</nav>')
+  Assert-Condition $footerNav.Success 'Footer navigation is missing.'
+  Assert-Condition ($footerNav.Groups[1].Value -match 'href="#services">Services</a>') 'Footer Services link is missing.'
+  Assert-Condition ($footerNav.Groups[1].Value -match 'href="#gallery">Gallery</a>') 'Footer Gallery link is missing.'
+  Assert-Condition ($footerNav.Groups[1].Value -match 'href="#about">Our story</a>') 'Footer About link is missing.'
+  Assert-Condition ($footerNav.Groups[1].Value -match 'href="#contact">Contact</a>') 'Footer Contact link is missing.'
 }
 
 Invoke-UiTest 'Navigation anchors resolve to unique page IDs' {
@@ -354,6 +365,10 @@ Invoke-UiTest 'CSS includes interaction and gallery accessibility styles' {
   Assert-Condition ($css -match ':focus-visible') 'Keyboard focus styling is missing.'
   Assert-Condition ($css -match 'scroll-behavior:\s*smooth') 'Smooth section navigation is missing.'
   Assert-Condition ($css -match 'prefers-reduced-motion:\s*reduce') 'Reduced-motion support is missing.'
+  Assert-Condition ($css -match '(?s)html\s*\{[^}]*scroll-padding-block-start:\s*1\.5rem') 'Anchor navigation should leave a refined scroll offset.'
+  Assert-Condition ($css -match '(?s)section\[id\]\s*\{[^}]*scroll-margin-block-start:\s*1\.5rem') 'Section anchors should align with the scroll offset.'
+  Assert-Condition ($css -match '(?s)\.site-nav a::after\s*\{[^}]*transition:\s*transform\s+220ms\s+ease') 'Navigation accent should animate smoothly.'
+  Assert-Condition ($css -match '(?s)@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*html\s*\{[^}]*scroll-behavior:\s*auto') 'Reduced-motion preference should disable smooth scrolling.'
 }
 
 Write-Output "`nUI contract tests: $passed passed, $failed failed."

@@ -24,6 +24,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: 1.5rem;
+}
+
+section[id] {
+  scroll-margin-block-start: 1.5rem;
 }
 
 body {
@@ -36,7 +41,9 @@ body {
 
 a {
   color: var(--color-green);
+  text-decoration-color: var(--color-gold);
   text-underline-offset: 0.2em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
 a:hover {
@@ -84,6 +91,13 @@ a:focus-visible {
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: -0.06em;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.brand-lockup:hover .brand-mark,
+.brand-lockup:focus-visible .brand-mark {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
 }
 
 .brand-copy {
@@ -135,6 +149,7 @@ a:focus-visible {
   letter-spacing: 0.055em;
   text-decoration: none;
   text-transform: uppercase;
+  transition: color 180ms ease;
   white-space: nowrap;
 }
 
@@ -148,6 +163,7 @@ a:focus-visible {
   transform-origin: left;
   background: var(--color-gold);
   content: "";
+  transition: transform 220ms ease;
 }
 
 .site-nav a:hover,
@@ -177,6 +193,7 @@ a:focus-visible {
   letter-spacing: 0.04em;
   text-decoration: none;
   text-transform: uppercase;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   white-space: nowrap;
 }
 
@@ -292,6 +309,7 @@ a:focus-visible {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .button:hover {
@@ -1072,24 +1090,27 @@ a.contact-value:focus-visible {
 }
 
 .site-footer {
-  padding: 1.25rem max(1.25rem, calc((100% - var(--content-width)) / 2));
+  padding: 2rem max(1.25rem, calc((100% - var(--content-width)) / 2)) 1.1rem;
   border-top: 1px solid var(--color-border);
   background: var(--color-background);
   color: var(--color-text);
 }
 
 .footer-inner {
-  display: flex;
+  display: grid;
   width: min(100%, var(--content-width));
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  gap: 1.25rem;
   margin-inline: auto;
+}
+
+.footer-main {
+  display: grid;
+  gap: 1.25rem;
 }
 
 .footer-brand {
   display: inline-flex;
+  width: max-content;
   align-items: center;
   gap: 0.6rem;
   color: var(--color-green);
@@ -1110,6 +1131,60 @@ a.contact-value:focus-visible {
   font-weight: 600;
 }
 
+.footer-nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.footer-nav .footer-nav-label {
+  color: var(--color-gold);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  border-color: var(--color-gold);
+  color: var(--color-green);
+}
+
+.footer-nav a:focus-visible {
+  border-radius: 0.15rem;
+  outline-offset: 3px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
 .site-footer p {
   margin: 0;
   color: var(--color-muted);
@@ -1117,9 +1192,41 @@ a.contact-value:focus-visible {
   letter-spacing: 0.06em;
 }
 
+.footer-back-to-top {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-green);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.footer-back-to-top span {
+  color: var(--color-gold);
+}
+
 @media (min-width: 600px) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-main {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-nav {
+    justify-self: end;
+  }
+
+  .footer-nav-list {
+    justify-content: flex-end;
+    gap: 0.1rem 1.15rem;
   }
 
   .gallery-slider {
@@ -1298,5 +1405,16 @@ a.contact-value:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  a,
+  .brand-mark,
+  .site-nav a,
+  .site-nav a::after,
+  .footer-nav a,
+  .header-cta,
+  .button,
+  .contact-cta {
+    transition-duration: 0.01ms;
   }
 }
