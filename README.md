@@ -1,11 +1,12 @@
-# Hang Fit Tailors Website
+# The Tailor Karen Website
 
-A responsive one-page website for Hang Fit Tailors, planned as a static HTML and CSS project.
+A responsive one-page website for The Tailor Karen, planned as a static HTML and CSS project.
 
 ## Project files
 
 - `index.html` — semantic page structure and content
 - `style.css` — mobile-first styling and responsive layouts
+- `assets/images/the-tailor-karen-mark.svg` — custom needle-and-monogram brand logo
 - `images/` — four owner-approved gallery photos (`outfit-1.jpg` through `outfit-4.jpg`)
 
 ## Preview

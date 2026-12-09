@@ -56,14 +56,31 @@ a:focus-visible {
 }
 
 .site-header {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.35rem 0.75rem;
-  width: min(calc(100% - 2rem), var(--content-width));
-  margin-inline: auto;
-  padding-block: 0.8rem;
-  border-bottom: 1px solid var(--color-border);
+  gap: 0.25rem 0.45rem;
+  width: min(calc(100% - 1rem), var(--content-width));
+  margin: 0.65rem auto 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 0.35rem 1.2rem rgba(36, 34, 31, 0.04);
+}
+
+.site-header::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4.25rem;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: var(--radius-control);
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  content: "";
+  pointer-events: none;
 }
 
 .brand-lockup {
@@ -72,58 +89,76 @@ a:focus-visible {
   grid-column: 1;
   grid-row: 1;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   border-radius: var(--radius-control);
   color: var(--color-green);
   text-decoration: none;
 }
 
 .brand-mark {
-  display: grid;
-  width: 2.35rem;
-  height: 2.35rem;
-  flex: 0 0 2.35rem;
-  place-items: center;
-  border: 1px solid var(--color-green);
-  border-radius: 50%;
-  color: var(--color-green);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  transition: border-color 180ms ease, color 180ms ease;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 2.6rem;
+  transition: transform 180ms ease;
 }
 
 .brand-lockup:hover .brand-mark,
 .brand-lockup:focus-visible .brand-mark {
-  border-color: var(--color-gold);
-  color: var(--color-gold);
+  transform: translateY(-1px);
 }
 
 .brand-copy {
   display: grid;
   min-width: 0;
-  gap: 0.05rem;
+  gap: 0.08rem;
+}
+
+.brand-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.brand-article {
+  color: var(--color-gold);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 
 .business-name {
   display: block;
   color: var(--color-green);
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: 1.22rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
   white-space: nowrap;
 }
 
-.brand-tagline {
-  color: var(--color-muted);
-  font-size: 0.55rem;
+.brand-name-suffix {
+  position: relative;
+  width: max-content;
+  padding-bottom: 0.18rem;
+  color: var(--color-gold);
+  font-size: 0.48rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
+  letter-spacing: 0.22em;
+  line-height: 1;
   text-transform: uppercase;
-  white-space: nowrap;
+}
+
+.brand-name-suffix::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+  content: "";
 }
 
 .site-nav {
@@ -133,7 +168,7 @@ a:focus-visible {
   flex-wrap: nowrap;
   justify-content: space-between;
   gap: 0.1rem;
-  padding-top: 0.35rem;
+  padding-top: 0.25rem;
   border-top: 1px solid var(--color-border);
 }
 
@@ -143,10 +178,10 @@ a:focus-visible {
   min-height: 2.5rem;
   align-items: center;
   padding-inline: 0.15rem;
-  color: var(--color-muted);
+  color: var(--color-green);
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.055em;
+  font-weight: 600;
+  letter-spacing: 0.075em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color 180ms ease;
@@ -168,7 +203,7 @@ a:focus-visible {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  color: var(--color-green);
+  color: var(--color-gold);
 }
 
 .site-nav a:hover::after,
@@ -183,7 +218,7 @@ a:focus-visible {
   grid-row: 1;
   align-items: center;
   justify-content: center;
-  padding: 0.55rem 0.75rem;
+  padding: 0.5rem 0.65rem;
   border: 1px solid var(--color-green);
   border-radius: var(--radius-control);
   background: var(--color-green);
@@ -193,13 +228,15 @@ a:focus-visible {
   letter-spacing: 0.04em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
   white-space: nowrap;
 }
 
 .header-cta:hover {
-  border-color: #0e2e26;
-  background: #0e2e26;
+  transform: translateY(-1px);
+  border-color: var(--color-gold);
+  background: var(--color-green);
+  box-shadow: 0 0 0 2px rgba(138, 94, 8, 0.12);
   color: var(--color-background);
 }
 
@@ -448,10 +485,12 @@ h3 {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding-bottom: 0.75rem;
-  scroll-padding-inline: 1px;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 1rem;
   scroll-snap-type: x mandatory;
   scrollbar-color: var(--color-gold) var(--color-border);
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
 .gallery-slider:focus-visible {
@@ -1002,15 +1041,9 @@ h3 {
 }
 
 .contact-signature-mark {
-  display: grid;
-  width: 1.8rem;
-  height: 1.8rem;
-  place-items: center;
-  border: 1px solid rgba(248, 247, 243, 0.4);
-  border-radius: 50%;
-  color: var(--color-background);
-  font-family: var(--font-display);
-  font-size: 0.7rem;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
 }
 
 .contact-details {
@@ -1120,15 +1153,8 @@ a.contact-value:focus-visible {
 }
 
 .footer-mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-gold);
-  font-size: 0.7rem;
-  font-weight: 600;
+  width: 2.35rem;
+  height: 2.35rem;
 }
 
 .footer-nav {
@@ -1251,7 +1277,14 @@ a.contact-value:focus-visible {
   .site-header {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     column-gap: 1.5rem;
-    padding-block: 1rem;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-control);
+  }
+
+  .brand-mark {
+    width: 2.9rem;
+    height: 2.9rem;
+    flex-basis: 2.9rem;
   }
 
   .site-nav {
@@ -1265,19 +1298,20 @@ a.contact-value:focus-visible {
 
   .site-nav a {
     min-height: 2.75rem;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
   }
 
   .header-cta {
     grid-column: 3;
     grid-row: 1;
     justify-self: end;
-    padding-inline: 1rem;
+    padding-inline: 1.1rem;
     font-size: 0.75rem;
   }
 
   .business-name {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
   }
 
   .hero {
@@ -1405,6 +1439,11 @@ a.contact-value:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .gallery-slider {
+    scroll-behavior: auto;
+    scroll-snap-type: x proximity;
   }
 
   a,

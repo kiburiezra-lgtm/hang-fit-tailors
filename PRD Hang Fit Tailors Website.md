@@ -1,10 +1,10 @@
-# PRD: Hang Fit Tailors Website
+# PRD: The Tailor Karen Website
 
 Dec 8, 2026 · @Ezra
 
 ## Overview
 
-This project delivers a responsive one-page website for Hang Fit Tailors, a custom tailoring business at Karen Town Centre, Nairobi. It is built with HTML and CSS only, using GitHub Copilot in VS Code.
+This project delivers a responsive one-page website for The Tailor Karen, a custom tailoring business at Karen Town Centre, Nairobi. It is built with HTML and CSS only, using GitHub Copilot in VS Code.
 
 **Goals**
 
@@ -23,7 +23,7 @@ The page has seven parts, in this order.
 
 | Section | Must contain |
 | --- | --- |
-| Header | Business name; links to Services, Gallery, About and Contact |
+| Header | The Tailor Karen name and custom logo; links to Services, Gallery, About and Contact |
 | Hero | Headline, one short sentence, "Chat on WhatsApp" button |
 | Services | Three detailed cards: Everyday Alterations, Clothing Repairs, and Official & Custom Wear; include the supplied 48-hour/same-day turnaround note, item descriptions and prices, plus the custom outfit list (palazzo 2-pieces, Ankara dresses, senator shirts and trousers, kimonos, and bomber jackets). A separate Premium Services panel below the cards lists express orders with a 20% extra fee and door-to-door service with location-based logistics fees. |
 | Gallery | Four photos, `images/outfit-1.jpg` to `images/outfit-4.jpg` |
