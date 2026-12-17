@@ -37,6 +37,18 @@ Recommended implementation direction: use a hosted ecommerce platform or managed
 
 Platform and M-Pesa provider capabilities, fees, account eligibility, callbacks, and WhatsApp behavior must be verified before selecting a vendor. This PRD does not assume that a particular provider or platform is already configured or approved.
 
+## API-free storefront scope
+
+The first implementation on `e-commerce-website` is a static storefront with client-side cart behavior and a customer-initiated WhatsApp order request. Product data is maintained locally in `assets/js/ready-to-wear-products.js`; there is no server, external API, authoritative inventory check, or online payment.
+
+The WhatsApp action sends a prefilled request for the business to review. It does not reserve stock, confirm an order, send a receipt automatically, or confirm payment. The business must reply with availability, payment instructions, and delivery or collection details. M-Pesa checkout and server-verified payment states remain a later phase and must not be represented as active in this version.
+
+The catalogue must remain empty until owner-approved product names, images, descriptions, prices, variants, and stock are provided. Do not substitute tailoring-process photos or made-to-measure service examples for ready-to-wear products.
+
+## Collection visual direction
+
+Use the reference template as high-level inspiration for a centered collection heading, category filter pills, and image-led product cards. Adapt these patterns to The Tailor Karen's existing cream, deep-green, and warm-gold palette, editorial serif headings, and restrained styling. Product cards should prioritize owner-approved outfit photography, category, name, KES price, size/option, and the add-to-bag action. Do not copy the template's restaurant-specific content, assets, or exact visual composition.
+
 ## Phased delivery and implementation plan
 
 Implement the shop in order on the `e-commerce-website` branch. Each phase should be reviewed against its exit criteria before starting the next. Keep the existing homepage available throughout; do not publish an empty or sample catalogue as real inventory. Product content and payment credentials must come from the business and the selected provider, not source-code placeholders.
@@ -69,6 +81,7 @@ Implement the shop in order on the `e-commerce-website` branch. Each phase shoul
 
 - A shopper can reach the staging shop from the homepage and navigate back.
 - The shop shell works at phone and desktop sizes and has no real products or prices until approved data is loaded.
+- The current API-free storefront implements the local shop shell and homepage entry point; hosted-platform setup is still required for production operations.
 
 ### Phase 2: Product catalogue and content
 
@@ -287,4 +300,4 @@ Establish baselines after launch; do not set targets until the business has agre
 
 ## Relationship to existing project requirements
 
-The current [website PRD](./PRD%20Hang%20Fit%20Tailors%20Website.md) and [README](./README.md) describe a static HTML/CSS informational site and exclude ecommerce. This document proposes a separate shop and does not change the existing site's scope. Before implementation, update the website navigation/link requirements and hosting/deployment guidance to point to the selected shop destination. Keep payment processing and order management outside the static homepage unless a separately reviewed architecture provides secure backend services.
+The current [website PRD](./PRD%20Hang%20Fit%20Tailors%20Website.md) describes a static HTML/CSS informational homepage and excludes ecommerce. This document proposes a separate shop page and does not change the homepage's static scope. The homepage now links to the API-free shop; hosted platform setup and live payment processing remain outside this implementation. Keep payment processing and authoritative order management outside the static site unless a separately reviewed architecture provides secure backend services.

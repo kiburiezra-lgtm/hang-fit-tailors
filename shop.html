@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse ready-to-wear pieces from The Tailor Karen and send an order request on WhatsApp.">
+  <title>Ready to Wear | The Tailor Karen</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/the-tailor-karen-mark.svg">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/ready-to-wear-products.js" defer></script>
+  <script src="./assets/js/shop-cart.js" defer></script>
+  <script src="./assets/js/shop.js" defer></script>
+</head>
+
+<body class="shop-page">
+  <header class="site-header">
+    <a class="brand-lockup" href="./index.html#home">
+      <img class="brand-mark" src="./assets/images/the-tailor-karen-mark.svg" alt="">
+      <span class="brand-copy">
+        <span class="brand-wordmark">
+          <span class="brand-article">The</span>
+          <span class="business-name">Tailor</span>
+        </span>
+        <span class="brand-name-suffix">Karen</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./index.html#services">Services</a>
+      <a href="./index.html#about">About</a>
+      <a href="./index.html#contact">Contact</a>
+      <a href="./shop.html" aria-current="page">Shop</a>
+    </nav>
+    <a class="header-cta" href="#cart">Your bag <span id="cart-count" aria-live="polite" aria-atomic="true">(0)</span></a>
+  </header>
+
+  <main class="shop-main">
+    <section class="shop-hero" aria-labelledby="shop-title">
+      <p class="eyebrow">The Tailor Karen &bull; Ready to wear</p>
+      <h1 id="shop-title">Find a piece that feels like you.</h1>
+      <p>Explore the ready-to-wear collection. Add pieces to your bag and send an order request to our team on WhatsApp.</p>
+      <a class="button shop-hero-link" href="#products">Browse the collection <span aria-hidden="true">&darr;</span></a>
+      <p class="shop-hero-note">Orders are confirmed by the team. No payment is taken on this page.</p>
+    </section>
+
+    <div class="shop-layout">
+      <section class="shop-catalogue" id="products" aria-labelledby="products-title">
+        <div class="shop-section-heading">
+          <div>
+            <p class="eyebrow">A considered edit</p>
+            <h2 id="products-title">Explore the collection</h2>
+          </div>
+          <p id="product-count" class="shop-product-count">Collection</p>
+        </div>
+        <div id="shop-filters" class="shop-filter-list" role="group"
+          aria-label="Filter ready-to-wear products by category" hidden></div>
+        <p id="shop-status" class="shop-status" role="status" aria-live="polite"></p>
+        <div id="product-grid" class="shop-products-grid"></div>
+        <noscript>
+          <p class="shop-empty-state">Enable JavaScript to view the collection and use the shopping bag.</p>
+        </noscript>
+      </section>
+
+      <aside class="shop-cart" id="cart" aria-labelledby="cart-title">
+        <div class="shop-cart-heading">
+          <p class="eyebrow">Your selection</p>
+          <h2 id="cart-title">Shopping bag</h2>
+        </div>
+        <p id="cart-empty" class="shop-cart-empty">Your bag is empty. Add a piece from the collection to get started.</p>
+        <ul id="cart-items" class="shop-cart-items" aria-label="Items in your shopping bag"></ul>
+        <div class="shop-cart-total">
+          <span>Estimated subtotal</span>
+          <strong id="cart-subtotal">KES 0</strong>
+        </div>
+        <p class="shop-delivery-note">Delivery or collection details and any applicable fees are confirmed with the team.</p>
+        <a id="whatsapp-order-link" class="button shop-order-button" href="#" target="_blank"
+          rel="noopener noreferrer" aria-describedby="manual-order-note" hidden>Send order request on WhatsApp</a>
+        <p id="manual-order-note" class="shop-payment-note">
+          This is a request, not a confirmed order. The team will check availability and confirm payment and fulfilment details with you. No online payment is taken here.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <a class="footer-brand" href="./index.html#home">
+          <img class="footer-mark" src="./assets/images/the-tailor-karen-mark.svg" alt="">
+          <span>The Tailor Karen</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <p class="footer-nav-label">Explore</p>
+          <ul class="footer-nav-list">
+            <li><a href="./index.html#services">Services</a></li>
+            <li><a href="./index.html#about">Our story</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+            <li><a href="./shop.html" aria-current="page">Shop</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Tailor Karen</p>
+        <a class="footer-back-to-top" href="#shop-title">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
